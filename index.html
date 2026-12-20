@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SDG 4 Quality Education local directory of 15 public community schools across Manthali, Likhu Tamakoshi, and Gokulganga in Ramechhap District, Nepal.">
+  <title>Ramechhap School Access Directory · SDG 4 Quality Education</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="sdg-badge" aria-hidden="true">SDG 4</span>
+        <div>
+          <p class="brand-title">Ramechhap School Finder</p>
+          <p class="brand-subtitle">Manthali · Likhu Tamakoshi · Gokulganga</p>
+        </div>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#overview">SDG 4 Context</a></li>
+          <li><a href="#directory">Schools</a></li>
+          <li><a href="#chart-section">Cost Chart</a></li>
+          <li><a href="#report-section">Add School</a></li>
+        </ul>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="btn btn-secondary btn-sm"
+          aria-pressed="false"
+        >
+          Dark Mode
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="overview" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">UN Sustainable Development Goal 4 · Quality Education</p>
+          <h1>Public &amp; Community Schools Along the Ramechhap Corridor</h1>
+          <p class="lead">
+            In rural hill wards of Ramechhap District, families often lack one reliable place to compare
+            which community schools offer Grade 8, Grade 10, or +2 and CTEVT programs, what basic
+            annual costs apply, and which campuses have science or computer labs.
+          </p>
+          <p class="stat-callout">
+            <strong>Why it matters locally:</strong> According to the
+            <strong>Nepal National Census 2021 (National Statistics Office)</strong>, Ramechhap
+            District has a literacy rate of <strong>68.09%</strong> compared to Nepal's national
+            average of <strong>76.2%</strong>. Clear, accessible school information helps parents and
+            students plan transitions from Basic (ECD–8) to Secondary (+2) education.
+          </p>
+        </div>
+
+        <figure class="hero-figure">
+          <img
+            src="images/ramechhap-corridor.svg"
+            alt="Schematic route map showing 15 community schools from Manthali Bazar through Khimti, Dhobi, Betali, Rasnalu, Thosebazar, and Pharpu in Ramechhap District"
+            width="720"
+            height="260"
+            loading="eager"
+          >
+          <figcaption>
+            15 verified community schools across 3 local governments in Ramechhap District.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="directory" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>School Directory</h2>
+          <p>Search by school name, ward, route stop, or facilities, filter by level, and sort by estimated annual cost.</p>
+        </div>
+
+        <div class="controls-bar" role="region" aria-label="Search, filter, and sort schools">
+          <div class="control-group control-search">
+            <label for="search-input">Search schools</label>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="e.g. Betali, Science Lab, Rasnalu..."
+              autocomplete="off"
+            >
+          </div>
+
+          <div class="control-group">
+            <label for="category-filter">Education level</label>
+            <select id="category-filter">
+              <option value="all">All levels</option>
+              <option value="Basic">Basic (ECD–8)</option>
+              <option value="Secondary">Secondary (up to 10)</option>
+              <option value="Secondary (+2)">Secondary (+2)</option>
+              <option value="Secondary (+2 &amp; CTEVT)">Secondary (+2 &amp; CTEVT)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="sort-select">Sort by annual cost</label>
+            <select id="sort-select">
+              <option value="default">Route order (default)</option>
+              <option value="cost-asc">Lowest annual cost first</option>
+              <option value="cost-desc">Highest annual cost first</option>
+            </select>
+          </div>
+
+          <div class="control-actions">
+            <button
+              type="button"
+              id="favourites-only-btn"
+              class="btn btn-secondary"
+              aria-pressed="false"
+            >
+              Saved Only
+            </button>
+            <button
+              type="button"
+              id="share-filter-btn"
+              class="btn btn-outline"
+            >
+              Copy View Link
+            </button>
+          </div>
+        </div>
+
+        <p id="share-feedback" class="sr-feedback" aria-live="polite"></p>
+
+        <section
+          id="summary-panel"
+          class="summary-panel"
+          aria-label="Filtered school statistics"
+          aria-live="polite"
+        >
+          <!-- Summary cards populated dynamically via reduce() in script.js -->
+        </section>
+
+        <div id="status-message" class="status-message" role="status" aria-live="polite">
+          Loading local school records…
+        </div>
+
+        <div id="school-grid" class="school-grid" aria-label="List of community schools">
+          <!-- School <article> cards rendered from data.json in script.js -->
+        </div>
+      </div>
+    </section>
+
+    <section id="chart-section" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Estimated Annual Cost Comparison (NPR)</h2>
+          <p>
+            All listed community schools charge <strong>NPR 0</strong> monthly tuition. The chart below
+            compares approximate annual miscellaneous/exam costs for the currently visible schools.
+          </p>
+        </div>
+
+        <div id="fee-chart" class="bar-chart" role="region" aria-label="Bar chart of estimated annual school costs">
+          <!-- Pure HTML/CSS bars rendered by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <section id="report-section" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Report a New School or Update</h2>
+          <p>
+            Know another community school in Ramechhap or updated facility details? Submit it below to
+            add it to the directory on this device.
+          </p>
+        </div>
+
+        <form id="school-form" class="report-form" novalidate>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="school-name">School Name <span aria-hidden="true">*</span></label>
+              <input type="text" id="school-name" name="name" required placeholder="e.g. Shree Janak Basic School">
+              <span class="field-error" id="school-name-error" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="school-municipality">Municipality / Rural Municipality <span aria-hidden="true">*</span></label>
+              <input type="text" id="school-municipality" name="municipality" required placeholder="e.g. Gokulganga Rural Municipality">
+              <span class="field-error" id="school-municipality-error" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="school-ward">Ward &amp; Tole <span aria-hidden="true">*</span></label>
+              <input type="text" id="school-ward" name="ward" required placeholder="e.g. Gokulganga-4 (Betali)">
+              <span class="field-error" id="school-ward-error" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="school-route">Nearest Route Stop <span aria-hidden="true">*</span></label>
+              <input type="text" id="school-route" name="routeStop" required placeholder="e.g. Betali (~1.5 km)">
+              <span class="field-error" id="school-route-error" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="school-category">Education Level <span aria-hidden="true">*</span></label>
+              <select id="school-category" name="category" required>
+                <option value="">Select a level</option>
+                <option value="Basic">Basic (ECD–8)</option>
+                <option value="Secondary">Secondary (up to 10)</option>
+                <option value="Secondary (+2)">Secondary (+2)</option>
+                <option value="Secondary (+2 &amp; CTEVT)">Secondary (+2 &amp; CTEVT)</option>
+              </select>
+              <span class="field-error" id="school-category-error" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="school-grades">Grades Offered <span aria-hidden="true">*</span></label>
+              <input type="text" id="school-grades" name="grades" required placeholder="e.g. Nursery - 12">
+              <span class="field-error" id="school-grades-error" role="alert"></span>
+            </div>
+
+            <div class="form-field">
+              <label for="school-cost">Est. Annual Cost (NPR) <span aria-hidden="true">*</span></label>
+              <input type="number" id="school-cost" name="estAnnualFeeNpr" min="0" max="50000" step="50" required placeholder="e.g. 800">
+              <span class="field-error" id="school-cost-error" role="alert"></span>
+            </div>
+
+            <div class="form-field form-field-full">
+              <label for="school-facilities">Facilities &amp; Notes <span aria-hidden="true">*</span></label>
+              <textarea id="school-facilities" name="facilities" rows="3" required placeholder="e.g. Library, Computer Lab, Sports, Scholarships"></textarea>
+              <span class="field-error" id="school-facilities-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Add School to Directory</button>
+            <p id="form-success" class="form-success" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        Built with plain HTML5, CSS3, and ES6+ JavaScript for <strong>BIT60124 Web Technology</strong>
+        (Phoenix College of Management) · SDG 4: Quality Education.
+      </p>
+      <p class="footer-links">
+        <a href="sources.md">Data Sources</a>
+        <span aria-hidden="true">·</span>
+        <a href="NETWORK.md">Network Analysis</a>
+        <span aria-hidden="true">·</span>
+        <a href="#main-content">Back to top</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
