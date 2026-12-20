@@ -34,10 +34,22 @@ WT-Site-1/
 ├── script.js           # Plain ES6+ JavaScript (fetch, map/filter/reduce, delegation, localStorage)
 ├── data.json           # 15 real community school records in Ramechhap District
 ├── images/             # Corridor route illustration & DevTools screenshots
+│   ├── ramechhap-corridor.svg
+│   ├── first_load.png
+│   └── cached.png
 ├── sources.md          # Provenance of all 15 school records and census figures
 ├── NETWORK.md          # Unit 1 HTTP, caching, URL anatomy, DNS (nslookup), and static vs dynamic analysis
 └── lighthouse.png      # Lighthouse report screenshot of the live GitHub Pages site
 ```
+
+## Lighthouse Audit (Live GitHub Pages Site)
+
+- **Performance:** 100
+- **Accessibility:** 100
+- **Best Practices:** 96
+- **SEO:** 100
+
+![Lighthouse audit report for the live GitHub Pages site](lighthouse.png)
 
 ## Running Locally
 
