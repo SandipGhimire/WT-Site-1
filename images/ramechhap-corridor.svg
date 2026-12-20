@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-label="Schematic route map of Ramechhap community schools from Manthali Bazar through Khimti, Betali, Rasnalu, Thosebazar, and Pharpu">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff5f5"/>
+      <stop offset="100%" stop-color="#f0f7ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="260" rx="16" fill="url(#bg)"/>
+  <path d="M 55 185 C 165 170, 215 110, 325 125 C 435 140, 505 85, 655 95" fill="none" stroke="#c5192d" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 8"/>
+  <g fill="#1d3557" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">
+    <circle cx="55" cy="185" r="9" fill="#c5192d"/>
+    <text x="55" y="213" text-anchor="middle">Manthali</text>
+    <text x="55" y="230" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">2 schools</text>
+
+    <circle cx="195" cy="145" r="9" fill="#c5192d"/>
+    <text x="195" y="173" text-anchor="middle">Khimti / Dhobi</text>
+    <text x="195" y="190" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">3 schools</text>
+
+    <circle cx="345" cy="126" r="11" fill="#c5192d" stroke="#ffffff" stroke-width="3"/>
+    <text x="345" y="156" text-anchor="middle">Betali Cluster</text>
+    <text x="345" y="173" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">7 schools</text>
+
+    <circle cx="495" cy="105" r="9" fill="#c5192d"/>
+    <text x="495" y="133" text-anchor="middle">Rasnalu</text>
+    <text x="495" y="150" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">1 school</text>
+
+    <circle cx="655" cy="95" r="9" fill="#c5192d"/>
+    <text x="640" y="123" text-anchor="middle">Those / Pharpu</text>
+    <text x="640" y="140" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">2 schools</text>
+  </g>
+  <rect x="24" y="20" width="248" height="44" rx="10" fill="#c5192d"/>
+  <text x="40" y="47" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700">SDG 4 · Ramechhap School Corridor</text>
+</svg>
