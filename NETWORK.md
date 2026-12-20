@@ -48,13 +48,12 @@ Address: 185.199.111.153
 
 When opening `https://SandipGhimire.github.io/WT-Site-1/` in Chrome DevTools (**Network** tab, with *Disable cache* unchecked for normal testing or on a hard first visit):
 
-| Resource | HTTP Method | Status Code | Meaning |
-| :--- | :--- | :--- | :--- |
-| `/WT-Site-1/` (`index.html`) | `GET` | `200 OK` | The browser requested the HTML document and GitHub Pages returned it successfully. |
-| `/WT-Site-1/data.json` | `GET` | `200 OK` | JavaScript's `fetch('./data.json')` requested the school records file and received the JSON payload successfully. |
+| Resource | HTTP Method | Status Code | Size / Time | Meaning |
+| :--- | :--- | :--- | :--- | :--- |
+| `/WT-Site-1/` (`index.html`) | `GET` | `200 OK` | `3.5 kB` · `50 ms` | The browser requested the HTML document and GitHub Pages returned it successfully. |
+| `/WT-Site-1/data.json` | `GET` | `200 OK` | `1.1 kB` · `45 ms` | JavaScript's `fetch('./data.json')` (initiated at `script.js:414`) requested the school records file and received the JSON payload successfully. |
 
-> **Screenshot:** Add your DevTools Network tab screenshot of the live site first load here:
-> `![DevTools first load showing 200 OK for index.html and data.json](images/devtools-first-load.png)`
+![DevTools first load showing 200 OK for WT-Site-1/ and data.json](images/first_load.png)
 
 ---
 
@@ -69,19 +68,16 @@ Inspecting the response headers of the live GitHub Pages requests in DevTools sh
 3. **`etag`** (e.g., `W/"..."` or `"..."`):
    A unique version fingerprint (entity tag) of the file. On future requests, the browser sends this value in `If-None-Match` so the server can check if the file changed without re-downloading it.
 
-> **Screenshot:** Add your DevTools Headers panel screenshot from the live site here:
-> `![DevTools response headers for live GitHub Pages site](images/devtools-headers.png)`
-
 ---
 
 ## 5. What Happens on a Second Load (Caching & `304`)
 
 When refreshing the live page a second time:
-- Within the `cache-control: max-age=600` window, the browser serves `style.css`, `script.js`, and images directly from **disk cache** or **memory cache** (`200 (from disk cache)` / `(memory cache)`), avoiding unnecessary network transfer.
-- When the browser revalidates `index.html` or `data.json` using the stored `ETag` (`If-None-Match` request header) and the file has not changed on GitHub Pages, the server responds with **`304 Not Modified`** (empty body), telling the browser to reuse its cached copy.
+- **`WT-Site-1/` (`index.html`)** returned **`304 Not Modified`** (`0.1 kB`, `49 ms`): the browser sent its stored `ETag` in `If-None-Match`, and GitHub Pages confirmed the HTML had not changed without resending the full body.
+- **`style.css`, `ramechhap-corridor.svg`, and `script.js`** loaded from **`(memory cache)`** (`200`, `0 ms`).
+- **`data.json`** loaded from **`(disk cache)`** (`200`, `1 ms`), avoiding a full network re-download.
 
-> **Screenshot:** Add your DevTools Network tab screenshot on reload showing `304` or `(from disk cache)` here:
-> `![DevTools second load showing 304 Not Modified / cache hits](images/devtools-second-load.png)`
+![DevTools second load showing 304 Not Modified and memory/disk cache hits](images/cached.png)
 
 ---
 
